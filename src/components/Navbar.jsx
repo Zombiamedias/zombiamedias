@@ -25,7 +25,7 @@ const Navbar = () => {
         <div className="flex flex-1 items-center">
           {/* alt vacío: el logo es decorativo, el nombre ya está al lado */}
           <img src={LogoWhite} alt="" className="w-8 h-12" />
-          <span className="p-2 select-none">Michael Martinez</span>
+          <span className="p-2 select-none">{t("brand")}</span>
         </div>
 
         {/* Menú de escritorio */}

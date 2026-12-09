@@ -35,7 +35,7 @@ const Footer = () => {
       </div>
       <p className="text-center flex-1">
         <small className="text-[1em]">
-          {t("footer.copyright", { year: new Date().getFullYear() })}
+          {t("footer.copyright", { year: new Date().getFullYear(), brand: t("brand") })}
         </small>
       </p>
     </footer>
