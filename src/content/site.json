@@ -1,6 +1,6 @@
 {
   "es": {
-    "brand": "@Zombidev",
+    "brand": "Zombidev",
     "nav": {
       "ariaLabel": "Principal",
       "projects": "Proyectos",
@@ -38,11 +38,11 @@
     "footer": {
       "title": "Contáctame",
       "email": "Correo electrónico",
-      "copyright": "© {{year}} {{brand}}"
+      "copyright": "© {{year}} @{{brand}}"
     }
   },
   "en": {
-    "brand": "@Zombidev",
+    "brand": "Zombidev",
     "nav": {
       "ariaLabel": "Main",
       "projects": "Projects",
@@ -80,7 +80,7 @@
     "footer": {
       "title": "Contact Me",
       "email": "Email",
-      "copyright": "© {{year}} {{brand}}"
+      "copyright": "© {{year}} @{{brand}}"
     }
   }
 }
