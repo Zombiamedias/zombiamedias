@@ -1,23 +1,26 @@
-import React from "react";
-
 import ProfilePhoto from "@/assets/images/ProfilePhoto.jpeg";
 
-const Aboutmesection = () => {
+const AboutMe = () => {
   return (
     <section
       id="About"
-      className="flex ssm:flex-col ssm:items-center max-w-[1000px] m-auto p-[16px] text-center w-[100%] h-auto"
+      aria-labelledby="about-title"
+      className="flex ssm:flex-col ssm:items-center max-w-[1000px] m-auto p-[16px] text-center w-full h-auto"
     >
-      <h1 className="w-full h-auto py-[24px] px-0 font-pixel text-pretty text-center text-pear font-bold  mx-1 lg:text-[5vw] ssm:text-[2rem] ">
+      <h2
+        id="about-title"
+        className="w-full h-auto py-[24px] px-0 font-pixel text-pretty text-center text-pear font-bold mx-1 lg:text-[5vw] ssm:text-[2rem]"
+      >
         TU PROGRAMADOR
-      </h1>
-      <div className="flex flex-wrap flex-row items-center justify-center ">
+      </h2>
+      <div className="flex flex-wrap flex-row items-center justify-center">
         <img
-          className="max-w-[40%] ssm:max-h-60%  h-auto m-[16px] md:rounded-full ssm:rounded-3xl"
+          className="max-w-[40%] h-auto m-[16px] md:rounded-full ssm:rounded-3xl"
           src={ProfilePhoto}
-          alt="Profile Photo"
+          alt="Foto de Michael Martínez"
+          loading="lazy"
         />
-        <p className="ssm:max-w-[100%] ssm:text-center md:max-w-[50%] md:text-left m-[16px] text-pear text-space ">
+        <p className="ssm:max-w-full ssm:text-center md:max-w-[50%] md:text-left m-[16px] text-pear font-space">
           Soy Michael Martínez, desarrollador de videojuegos y full-stack
           developer colombiano. Desde 2022, cuando descubrí mi pasión por la
           programación, me he dedicado a explorar este mundo a través de cursos
@@ -32,4 +35,4 @@ const Aboutmesection = () => {
   );
 };
 
-export default Aboutmesection;
+export default AboutMe;

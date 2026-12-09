@@ -8,3 +8,11 @@
     @apply text-night;
   }
 }
+
+/* Hexágonos de la sección Habilidades (antes estaba en un <style> dentro de Skills.jsx) */
+@layer components {
+  .hex-cell {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+  }
+}
