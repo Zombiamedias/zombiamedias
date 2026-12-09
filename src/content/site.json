@@ -11,7 +11,7 @@
       "skills": "Habilidades"
     },
     "language": {
-      "ariaLabel": "Idioma",
+      "switchTo": "Cambiar idioma a {{language}}",
       "es": "Español",
       "en": "English"
     },
@@ -97,7 +97,7 @@
       "skills": "Skills"
     },
     "language": {
-      "ariaLabel": "Language",
+      "switchTo": "Switch language to {{language}}",
       "es": "Español",
       "en": "English"
     },

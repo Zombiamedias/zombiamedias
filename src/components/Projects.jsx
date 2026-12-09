@@ -24,7 +24,7 @@ const Projects = () => {
     >
       <div className="gap-y-10 py-10 bg-softBlue rounded-xl mx-4 w-11/12">
         <Reveal>
-          <h2 id="projects-title" className="section-title">
+          <h2 id="projects-title" className="section-title [--title-shadow:#260273]">
             {t("projects.title")}
           </h2>
         </Reveal>

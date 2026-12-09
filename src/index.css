@@ -53,6 +53,10 @@
 @layer components {
   .section-title {
     @apply w-full font-pixel text-pretty text-center text-pear font-bold leading-tight text-[clamp(2.75rem,8vw,3.2rem)] lg:text-[5vw];
+    /* Sombra pixelada (azul, o la que defina --title-shadow) + brillo neón suave */
+    text-shadow:
+      3px 3px 0 var(--title-shadow, #4f46e5),
+      0 0 18px rgba(222, 242, 68, 0.35);
   }
 }
 
@@ -80,15 +84,17 @@
 
 /* Menú fijo: deja espacio arriba al saltar a una sección para que el menú no la tape */
 @layer base {
+  /* El scroll suave de los enlaces lo hace src/smoothScroll.js */
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 6.5rem;
+  }
+  /* Secciones enfocadas al hacer clic en el menú: sin contorno */
+  section[tabindex="-1"]:focus,
+  footer[tabindex="-1"]:focus {
+    outline: none;
   }
   @media (min-width: 768px) {
     html { scroll-padding-top: 4.5rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
   }
 }
 

@@ -31,7 +31,7 @@ x-site-fields: &site_fields
     widget: object
     collapsed: true
     fields:
-      - { name: ariaLabel, label: "Nombre del grupo (lector de pantalla)", widget: string }
+      - { name: switchTo, label: "Texto del botón (lector de pantalla)", widget: string, hint: "{{language}} se reemplaza por el otro idioma" }
       - { name: es, label: "Nombre del español", widget: string }
       - { name: en, label: "Nombre del inglés", widget: string }
   - name: hero
