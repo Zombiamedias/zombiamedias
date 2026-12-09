@@ -23,7 +23,7 @@ const Projects = () => {
       <div className="gap-y-10 py-10 bg-softBlue rounded-xl mx-4 w-11/12">
         <h2
           id="projects-title"
-          className="w-full h-auto font-pixel text-pretty text-center text-pear font-bold mx-1 lg:text-[5vw] ssm:text-[2rem]"
+          className="section-title"
         >
           {t("projects.title")}
         </h2>

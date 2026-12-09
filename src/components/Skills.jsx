@@ -25,11 +25,11 @@ const Skills = () => {
   return (
     <section
       aria-labelledby="skills-title"
-      className="flex flex-col place-items-center p-20 gap-y-6"
+      className="flex flex-col place-items-center px-4 py-20 md:p-20 gap-y-6"
     >
       <h2
         id="skills-title"
-        className="w-full h-auto py-[24px] px-0 font-pixel text-pretty text-center text-pear font-bold mx-1 lg:text-[5vw] ssm:text-[2rem]"
+        className="section-title py-[24px] px-0"
       >
         {t("skills.title")}
       </h2>
@@ -40,7 +40,7 @@ const Skills = () => {
               <li
                 key={name}
                 title={name}
-                className="hex-cell flex place-items-center justify-center mx-[1em] my-0 overflow-hidden ssm:w-[6rem] ssm:h-[13vh] md:w-[6vw] md:h-[6vw] text-center text-softCyan bg-night hover:scale-110 hover:bg-softCyan hover:text-night"
+                className="hex-cell flex place-items-center justify-center mx-2 md:mx-[1em] my-0 overflow-hidden ssm:w-[6rem] ssm:h-[6.9rem] md:w-[6vw] md:h-[6vw] text-center text-softCyan bg-night hover:scale-110 hover:bg-softCyan hover:text-night"
               >
                 <Icon aria-hidden="true" className="text-[3rem] md:text-[2.5vw]" />
                 <span className="sr-only">{name}</span>

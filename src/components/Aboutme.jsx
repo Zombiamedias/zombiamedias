@@ -12,7 +12,7 @@ const AboutMe = () => {
     >
       <h2
         id="about-title"
-        className="w-full h-auto py-[24px] px-0 font-pixel text-pretty text-center text-pear font-bold mx-1 lg:text-[5vw] ssm:text-[2rem]"
+        className="section-title py-[24px] px-0"
       >
         {t("about.title")}
       </h2>

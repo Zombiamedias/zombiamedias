@@ -16,3 +16,12 @@
     transition: transform 0.3s, background-color 0.3s, color 0.3s;
   }
 }
+
+/* Títulos de sección (Proyectos, Habilidades, Sobre mí).
+   Celular y tablet: crecen con el ancho de pantalla, de 44px a ~51px.
+   PC (lg, 1024px o más): 5vw, igual que antes. */
+@layer components {
+  .section-title {
+    @apply w-full font-pixel text-pretty text-center text-pear font-bold leading-tight text-[clamp(2.75rem,8vw,3.2rem)] lg:text-[5vw];
+  }
+}
