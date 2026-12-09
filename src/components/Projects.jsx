@@ -5,10 +5,11 @@ import { FaItchIo } from "react-icons/fa";
 import Card from "./Card.jsx";
 import IconLink from "./IconLink.jsx";
 // Para agregar o editar un proyecto, cambia este archivo (no hace falta tocar este componente)
-import projects from "@/content/projects.json";
+import { projects } from "@/content/projects.json";
 
 // Las imágenes de los proyectos están en public/images/projects/
-const imageUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+// Acepta "images/..." o "/images/..." (el panel /admin guarda la ruta con / inicial)
+const imageUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
 const Projects = () => {
   const { t, i18n } = useTranslation();

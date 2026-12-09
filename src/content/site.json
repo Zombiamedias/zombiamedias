@@ -7,7 +7,9 @@
       "about": "Sobre mí",
       "contact": "Contacto",
       "openMenu": "Abrir menú",
-      "closeMenu": "Cerrar menú"
+      "closeMenu": "Cerrar menú",
+      "experience": "Experiencia",
+      "videos": "Videos"
     },
     "language": {
       "ariaLabel": "Idioma",
@@ -16,7 +18,11 @@
     },
     "hero": {
       "title": "Game",
-      "words": ["Developer", "Design", "Tester"],
+      "words": [
+        "Developer",
+        "Design",
+        "Tester"
+      ],
       "srText": "Developer, Design y Tester"
     },
     "projects": {
@@ -39,6 +45,19 @@
       "title": "Contáctame",
       "email": "Correo electrónico",
       "copyright": "© {{year}} @{{brand}}"
+    },
+    "experience": {
+      "title": "EXPERIENCIA",
+      "present": "Actualidad",
+      "types": {
+        "work": "Trabajo",
+        "project": "Proyecto actual"
+      }
+    },
+    "videos": {
+      "title": "VIDEOS",
+      "play": "Reproducir: {{title}}",
+      "channel": "Ver mi canal de YouTube"
     }
   },
   "en": {
@@ -49,7 +68,9 @@
       "about": "About Me",
       "contact": "Contact Me",
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "experience": "Experience",
+      "videos": "Videos"
     },
     "language": {
       "ariaLabel": "Language",
@@ -58,7 +79,11 @@
     },
     "hero": {
       "title": "Game",
-      "words": ["Developer", "Design", "Tester"],
+      "words": [
+        "Developer",
+        "Design",
+        "Tester"
+      ],
       "srText": "Developer, Design and Tester"
     },
     "projects": {
@@ -81,6 +106,19 @@
       "title": "Contact Me",
       "email": "Email",
       "copyright": "© {{year}} @{{brand}}"
+    },
+    "experience": {
+      "title": "EXPERIENCE",
+      "present": "Present",
+      "types": {
+        "work": "Work",
+        "project": "Current project"
+      }
+    },
+    "videos": {
+      "title": "VIDEOS",
+      "play": "Play: {{title}}",
+      "channel": "Visit my YouTube channel"
     }
   }
 }
