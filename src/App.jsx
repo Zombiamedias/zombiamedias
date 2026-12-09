@@ -9,7 +9,7 @@ import Skills from "./components/Skills.jsx";
 
 const App = () => {
   return (
-    <div className="bg-gradient-to-t from-[#260273] from-10% via-[#4f46e5] via-66% to-[#def244] to-90% ">
+    <div className="bg-gradient-to-t from-darkViolet from-10% via-softBlue via-66% to-pear to-90% ">
       <Navbar />
       <Header />
       <Projects />

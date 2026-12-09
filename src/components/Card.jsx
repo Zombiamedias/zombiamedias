@@ -13,11 +13,11 @@ const Card = ({ text, title, src, alt, children }) => {
           />
         </div>
         <div className="p-4  ">
-          <h2 className=" font-space   font-bold text-[1.5em] text-[#0D0D0D] mt-0 mb-2 mx-0  ">
+          <h2 className=" font-space   font-bold text-[1.5em] text-night mt-0 mb-2 mx-0  ">
             {" "}
             {title}{" "}
           </h2>
-          <p className="font-space font-semibold text-[#0D0D0D] mt-0 mb-4 mx-0">
+          <p className="font-space font-semibold text-night mt-0 mb-4 mx-0">
             {" "}
             {text}{" "}
           </p>

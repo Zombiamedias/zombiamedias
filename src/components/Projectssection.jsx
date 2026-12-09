@@ -25,7 +25,7 @@ const Projects = () => {
         </h1>
         <ul className="flex-wrap h-auto text-center ">
           <li className="py-8">
-            <h2 className="w-full h-auto py-4 font-pixel text-center font-bold text-[#FFF] ssm:text-[1.5rem] md:text-[3vw]">
+            <h2 className="w-full h-auto py-4 font-pixel text-center font-bold text-softCyan ssm:text-[1.5rem] md:text-[3vw]">
               UNITY
             </h2>
             <ol className="flex justify-center items-center space-20 ssm:flex-col md:flex-row gap-20">

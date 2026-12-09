@@ -15,7 +15,7 @@ const Navbar = () => {
     setToggle(false);
   }
   return (
-    <article className="bg-[#260273] text-[#def244] font-pixel h-auto">
+    <article className="bg-darkViolet text-pear font-pixel h-auto">
       <nav className="flex items-center justify-between align-middle p-7 lg:flex-row text-xl ">
         <li className="w-2/5 flex flex-1 align-middle justify-start ">
           <img
@@ -23,7 +23,7 @@ const Navbar = () => {
             alt="Logo White"
             className=" size-auto w-8 h-12 px-0 py-0 m-0  "
           />
-          <span className="text-[#def244] p-2 select-none">
+          <span className="text-pear p-2 select-none">
             Michael Martinez
           </span>
         </li>
@@ -31,20 +31,20 @@ const Navbar = () => {
           <div className="ssm:hidden lg:flex space-x-5 justify-around items-end">
             <a
               href="#Projects"
-              className=" text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150"
+              className=" text-pear px-3 py-2 rounded-full hover:bg-softBlue transition delay-150"
             >
               Projects
             </a>
-            {/* <a id="Experience" href="#" className="text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150">EXPERIENCIA</a> */}
+            {/* <a id="Experience" href="#" className="text-pear px-3 py-2 rounded-full hover:bg-softBlue transition delay-150">EXPERIENCIA</a> */}
             <a
               href="#About"
-              className=" text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150"
+              className=" text-pear px-3 py-2 rounded-full hover:bg-softBlue transition delay-150"
             >
               About Me
             </a>
             <a
               href="#Contact"
-              className=" text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150"
+              className=" text-pear px-3 py-2 rounded-full hover:bg-softBlue transition delay-150"
             >
               Contact Me
             </a>
@@ -55,10 +55,10 @@ const Navbar = () => {
             <AiOutlineClose
               onClick={closeMenu}
               size={35}
-              className="text-[#def244] cursor-pointer"
+              className="text-pear cursor-pointer"
             />
           ) : (
-            <FaBars onClick={openMenu} size={35} className="text-[#def244]" />
+            <FaBars onClick={openMenu} size={35} className="text-pear" />
           )}
         </div>
       </nav>
@@ -67,25 +67,25 @@ const Navbar = () => {
           <div className="flex flex-col text-center justify-items-center">
             <a
               href="#Projects"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
+              className=" text-pear px-3 py-2 w-full hover:bg-softBlue transition delay-150"
             >
               Projects
             </a>
             {/* <a
               href="#"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
+              className=" text-pear px-3 py-2 w-full hover:bg-softBlue transition delay-150"
             >
               EXPERIENCIA
             </a> */}
             <a
               href="#About"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
+              className=" text-pear px-3 py-2 w-full hover:bg-softBlue transition delay-150"
             >
               About Me
             </a>
             <a
               href="#Contact"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
+              className=" text-pear px-3 py-2 w-full hover:bg-softBlue transition delay-150"
             >
               Contact Me
             </a>

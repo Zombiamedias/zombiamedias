@@ -23,7 +23,7 @@ const Skills = () => {
   ];
 
   return (
-    <section className="flex flex-col place-items-center bg-gray-800 p-20 gap-y-6 ">
+    <section className="flex flex-col place-items-center p-20 gap-y-6 ">
       <style>
         {`
           .hex-cell {
@@ -40,7 +40,7 @@ const Skills = () => {
         <li className="flex justify-center my-2 place-items-center ">
           {icons.slice(0, 2).map((icon, i) => (
             <div
-              className="hex-cell  flex place-items-center justify-center mx-[1em]  my-0 overflow-hidden ssm:w-[6rem] ssm:h-[13vh] md:w-[6vw] md:h-[6vw] text-center text-[#52e2f2] bg-night hover:scale-110 hover:bg-[#52e2f2] hover:text-night "
+              className="hex-cell  flex place-items-center justify-center mx-[1em]  my-0 overflow-hidden ssm:w-[6rem] ssm:h-[13vh] md:w-[6vw] md:h-[6vw] text-center text-softCyan bg-night hover:scale-110 hover:bg-softCyan hover:text-night "
               key={`row1-${i}`}
             >
               {icon}
@@ -50,7 +50,7 @@ const Skills = () => {
         <li className="flex justify-center mb-2 place-items-center ">
           {icons.slice(2, 5).map((icon, i) => (
             <div
-              className="hex-cell  flex place-items-center justify-center mx-[1em]  my-0 overflow-hidden ssm:w-[6rem] ssm:h-[13vh] md:w-[6vw] md:h-[6vw] text-center text-[#52e2f2] bg-night hover:scale-110 hover:bg-[#52e2f2] hover:text-night "
+              className="hex-cell  flex place-items-center justify-center mx-[1em]  my-0 overflow-hidden ssm:w-[6rem] ssm:h-[13vh] md:w-[6vw] md:h-[6vw] text-center text-softCyan bg-night hover:scale-110 hover:bg-softCyan hover:text-night "
               key={`row2-${i}`}
             >
               {icon}
@@ -61,7 +61,7 @@ const Skills = () => {
         <li className="flex justify-center my-2 place-items-center ">
           {icons.slice(5, 7).map((icon, i) => (
             <div
-              className="hex-cell  flex place-items-center justify-center mx-[1em]  my-0 overflow-hidden ssm:w-[6rem] ssm:h-[13vh] md:w-[6vw] md:h-[6vw] text-center text-[#52e2f2] bg-night hover:scale-110 hover:bg-[#52e2f2] hover:text-night "
+              className="hex-cell  flex place-items-center justify-center mx-[1em]  my-0 overflow-hidden ssm:w-[6rem] ssm:h-[13vh] md:w-[6vw] md:h-[6vw] text-center text-softCyan bg-night hover:scale-110 hover:bg-softCyan hover:text-night "
               key={`row3-${i}`}
             >
               {icon}
