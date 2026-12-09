@@ -1,22 +1,27 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { AiOutlineClose } from "react-icons/ai";
 import { FaBars } from "react-icons/fa";
 import LogoWhite from "@/assets/images/LogoWhite.png";
 
-// Una sola lista de enlaces para el menú de escritorio y el de celular
+import LanguageToggle from "./LanguageToggle.jsx";
+
+// Una sola lista de enlaces para el menú de escritorio y el de celular.
+// labelKey apunta al texto en content/site.json (nav.*).
 const links = [
-  { href: "#Projects", label: "Projects" },
-  { href: "#About", label: "About Me" },
-  { href: "#Contact", label: "Contact Me" },
+  { href: "#Projects", labelKey: "nav.projects" },
+  { href: "#About", labelKey: "nav.about" },
+  { href: "#Contact", labelKey: "nav.contact" },
 ];
 
 const Navbar = () => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
     <header className="bg-darkViolet text-pear font-pixel">
-      <nav aria-label="Principal" className="flex items-center justify-between p-7 text-xl">
+      <nav aria-label={t("nav.ariaLabel")} className="flex items-center justify-between gap-4 p-7 text-xl">
         <div className="flex flex-1 items-center">
           {/* alt vacío: el logo es decorativo, el nombre ya está al lado */}
           <img src={LogoWhite} alt="" className="w-8 h-12" />
@@ -31,11 +36,14 @@ const Navbar = () => {
                 href={link.href}
                 className="px-3 py-2 rounded-full hover:bg-softBlue transition delay-150"
               >
-                {link.label}
+                {t(link.labelKey)}
               </a>
             </li>
           ))}
         </ul>
+
+        {/* Idioma: visible siempre, en celular y escritorio */}
+        <LanguageToggle />
 
         {/* Botón del menú de celular */}
         <button
@@ -43,7 +51,7 @@ const Navbar = () => {
           className="lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
           onClick={() => setOpen(!open)}
         >
           {open ? <AiOutlineClose size={35} /> : <FaBars size={35} />}
@@ -60,7 +68,7 @@ const Navbar = () => {
                 onClick={() => setOpen(false)}
                 className="block px-3 py-2 w-full hover:bg-softBlue transition delay-150"
               >
-                {link.label}
+                {t(link.labelKey)}
               </a>
             </li>
           ))}

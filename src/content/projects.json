@@ -1,0 +1,53 @@
+[
+  {
+    "id": "echoes-of-the-subconscious",
+    "engine": "unity",
+    "image": "images/projects/bannerEoS.png",
+    "itch": "https://stephkoala.itch.io/echoes-of-the-subconscious",
+    "github": "https://github.com/Zombiamedias/Dig-Deeper",
+    "es": {
+      "title": "Echoes Of The Subconscious",
+      "text": "Plataforma 2D, desarrollé las mecánicas, el movimiento de la cámara y la interacción con los enemigos y su entorno",
+      "alt": "Portada del juego Echoes Of The Subconscious"
+    },
+    "en": {
+      "title": "Echoes Of The Subconscious",
+      "text": "2D platformer. I developed the mechanics, the camera movement and the interaction with enemies and their environment",
+      "alt": "Cover art for the game Echoes Of The Subconscious"
+    }
+  },
+  {
+    "id": "truco-o-trato",
+    "engine": "unity",
+    "image": "images/projects/TrickOrTrade.png",
+    "itch": "https://stephkoala.itch.io/gjam-2",
+    "github": "https://github.com/dan-ruiz/gameJam2-grupo3",
+    "es": {
+      "title": "Truco o Trato: La Leyenda de Calabazo",
+      "text": "Desarrollé el patrullaje usando un mapeo de terreno a través del sistema NavMesh y un rango de los enemigos para que tengan su sistema de combate cuerpo a cuerpo o distancia según su rango de visión",
+      "alt": "Portada del juego Truco o Trato: La Leyenda de Calabazo"
+    },
+    "en": {
+      "title": "Truco o Trato: La Leyenda de Calabazo",
+      "text": "I developed enemy patrols using terrain mapping with the NavMesh system, plus an enemy range system so they switch between melee and ranged combat depending on their field of view",
+      "alt": "Cover art for the game Truco o Trato: La Leyenda de Calabazo"
+    }
+  },
+  {
+    "id": "nectar-quest",
+    "engine": "unity",
+    "image": "images/projects/NectarQuest.gif",
+    "itch": "https://j4zo.itch.io/nectarquest",
+    "github": "https://github.com/Adriana-94/Videojuegos",
+    "es": {
+      "title": "Nectar Quest",
+      "text": "Lideré desde el tipo de juego hasta la mecánica desde su creación, y elegí el arte que se usó en el juego para el rendimiento",
+      "alt": "Animación del juego Nectar Quest"
+    },
+    "en": {
+      "title": "Nectar Quest",
+      "text": "I led the project from the choice of genre to the core mechanics from day one, and picked the game's art with performance in mind",
+      "alt": "Animation from the game Nectar Quest"
+    }
+  }
+]

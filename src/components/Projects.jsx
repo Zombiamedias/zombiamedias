@@ -1,42 +1,19 @@
-import Card from "./Card.jsx";
-import IconLink from "./IconLink.jsx";
-
-import bannerEoS from "@/assets/images/bannerEoS.png";
-import NectarQuest from "@/assets/images/NectarQuest.gif";
-import TrickOrTrade from "@/assets/images/TrickOrTrade.png";
-
+import { useTranslation } from "react-i18next";
 import { VscGithub } from "react-icons/vsc";
 import { FaItchIo } from "react-icons/fa";
 
-// Para agregar un proyecto, basta con sumar un objeto a esta lista
-const unityProjects = [
-  {
-    title: "Echoes Of The Subconscious",
-    text: "Plataforma 2D, desarrollé las mecánicas, el movimiento de la cámara y la interacción con los enemigos y su entorno",
-    image: bannerEoS,
-    alt: "Portada del juego Echoes Of The Subconscious",
-    itch: "https://stephkoala.itch.io/echoes-of-the-subconscious",
-    github: "https://github.com/Zombiamedias/Dig-Deeper",
-  },
-  {
-    title: "Truco o Trato: La Leyenda de Calabazo",
-    text: "Desarrollé el patrullaje usando un mapeo de terreno a través del sistema NavMesh y un rango de los enemigos para que tengan su sistema de combate cuerpo a cuerpo o distancia según su rango de visión",
-    image: TrickOrTrade,
-    alt: "Portada del juego Truco o Trato: La Leyenda de Calabazo",
-    itch: "https://stephkoala.itch.io/gjam-2",
-    github: "https://github.com/dan-ruiz/gameJam2-grupo3",
-  },
-  {
-    title: "Nectar Quest",
-    text: "Lideré desde el tipo de juego hasta la mecánica desde su creación, y elegí el arte que se usó en el juego para el rendimiento",
-    image: NectarQuest,
-    alt: "Animación del juego Nectar Quest",
-    itch: "https://j4zo.itch.io/nectarquest",
-    github: "https://github.com/Adriana-94/Videojuegos",
-  },
-];
+import Card from "./Card.jsx";
+import IconLink from "./IconLink.jsx";
+// Para agregar o editar un proyecto, cambia este archivo (no hace falta tocar este componente)
+import projects from "@/content/projects.json";
+
+// Las imágenes de los proyectos están en public/images/projects/
+const imageUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 const Projects = () => {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage;
+
   return (
     <section
       id="Projects"
@@ -48,29 +25,35 @@ const Projects = () => {
           id="projects-title"
           className="w-full h-auto font-pixel text-pretty text-center text-pear font-bold mx-1 lg:text-[5vw] ssm:text-[2rem]"
         >
-          PROYECTOS
+          {t("projects.title")}
         </h2>
-        <div className="py-8">
-          <h3 className="w-full h-auto py-4 font-pixel text-center font-bold text-softCyan ssm:text-[1.5rem] md:text-[3vw]">
-            UNITY
-          </h3>
-          <ul className="flex justify-center items-center ssm:flex-col md:flex-row gap-20">
-            {unityProjects.map((project) => (
-              <Card
-                key={project.title}
-                title={project.title}
-                text={project.text}
-                src={project.image}
-                alt={project.alt}
-              >
-                <IconLink href={project.itch} label={`${project.title} en itch.io`}>
-                  <FaItchIo />
-                </IconLink>
-                <IconLink href={project.github} label={`Código de ${project.title} en GitHub`}>
-                  <VscGithub />
-                </IconLink>
-              </Card>
-            ))}
+        <div className="py-8 px-4">
+          <ul className="flex flex-col md:flex-row md:flex-wrap justify-center items-center md:items-stretch gap-6 md:gap-10 lg:gap-20">
+            {projects.map((project) => {
+              // Textos en el idioma actual; si faltan, se usan los de español
+              const text = project[lang] ?? project.es;
+              return (
+                <Card
+                  key={project.id}
+                  title={text.title}
+                  text={text.text}
+                  src={imageUrl(project.image)}
+                  alt={text.alt}
+                  engine={project.engine}
+                >
+                  {project.itch && (
+                    <IconLink href={project.itch} label={t("projects.itchLabel", { title: text.title })}>
+                      <FaItchIo />
+                    </IconLink>
+                  )}
+                  {project.github && (
+                    <IconLink href={project.github} label={t("projects.githubLabel", { title: text.title })}>
+                      <VscGithub />
+                    </IconLink>
+                  )}
+                </Card>
+              );
+            })}
           </ul>
         </div>
       </div>

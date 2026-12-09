@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { TbBrandCSharp } from "react-icons/tb";
 import { IoLogoJavascript } from "react-icons/io";
 import { FaUnity, FaReact } from "react-icons/fa6";
@@ -19,6 +20,8 @@ const skills = [
 const rows = [skills.slice(0, 3), skills.slice(3, 5), skills.slice(5, 8)];
 
 const Skills = () => {
+  const { t } = useTranslation();
+
   return (
     <section
       aria-labelledby="skills-title"
@@ -28,7 +31,7 @@ const Skills = () => {
         id="skills-title"
         className="w-full h-auto py-[24px] px-0 font-pixel text-pretty text-center text-pear font-bold mx-1 lg:text-[5vw] ssm:text-[2rem]"
       >
-        Habilidades y Tecnologías
+        {t("skills.title")}
       </h2>
       <div className="flex flex-col justify-center w-full">
         {rows.map((row, i) => (

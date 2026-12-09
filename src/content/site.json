@@ -1,0 +1,84 @@
+{
+  "es": {
+    "nav": {
+      "ariaLabel": "Principal",
+      "projects": "Proyectos",
+      "about": "Sobre mí",
+      "contact": "Contacto",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú"
+    },
+    "language": {
+      "ariaLabel": "Idioma",
+      "es": "Español",
+      "en": "English"
+    },
+    "hero": {
+      "title": "Game",
+      "words": ["Developer", "Design", "Tester"],
+      "srText": "Developer, Design y Tester"
+    },
+    "projects": {
+      "title": "PROYECTOS",
+      "itchLabel": "{{title}} en itch.io",
+      "githubLabel": "Código de {{title}} en GitHub",
+      "engines": {
+        "unity": "Hecho en Unity"
+      }
+    },
+    "skills": {
+      "title": "Habilidades y Tecnologías"
+    },
+    "about": {
+      "title": "TU PROGRAMADOR",
+      "photoAlt": "Foto de Michael Martínez",
+      "text": "Soy Michael Martínez, desarrollador de videojuegos y full-stack developer colombiano. Desde 2022, cuando descubrí mi pasión por la programación, me he dedicado a explorar este mundo a través de cursos y proyectos personales. Actualmente, en Digital House y en mis propias creaciones, aplico habilidades en C#, JavaScript y diseño de videojuegos para crear experiencias interactivas que emocionen a los jugadores. Me encantan los desafíos y siempre busco maneras creativas de resolver problemas, aportando valor a la industria del gaming."
+    },
+    "footer": {
+      "title": "Contáctame",
+      "email": "Correo electrónico",
+      "copyright": "© {{year}} Michael Felipe Martínez Baquero"
+    }
+  },
+  "en": {
+    "nav": {
+      "ariaLabel": "Main",
+      "projects": "Projects",
+      "about": "About Me",
+      "contact": "Contact Me",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "language": {
+      "ariaLabel": "Language",
+      "es": "Español",
+      "en": "English"
+    },
+    "hero": {
+      "title": "Game",
+      "words": ["Developer", "Design", "Tester"],
+      "srText": "Developer, Design and Tester"
+    },
+    "projects": {
+      "title": "PROJECTS",
+      "itchLabel": "{{title}} on itch.io",
+      "githubLabel": "{{title}} source code on GitHub",
+      "engines": {
+        "unity": "Made with Unity"
+      }
+    },
+    "skills": {
+      "title": "Skills & Technologies"
+    },
+    "about": {
+      "title": "YOUR DEVELOPER",
+      "photoAlt": "Photo of Michael Martínez",
+      "text": "I'm Michael Martínez, a Colombian game developer and full-stack developer. Since 2022, when I discovered my passion for programming, I've been exploring this world through courses and personal projects. Currently, at Digital House and in my own creations, I apply my skills in C#, JavaScript and game design to build interactive experiences that excite players. I love challenges and I'm always looking for creative ways to solve problems, bringing value to the gaming industry."
+    },
+    "footer": {
+      "title": "Contact Me",
+      "email": "Email",
+      "copyright": "© {{year}} Michael Felipe Martínez Baquero"
+    }
+  }
+}
