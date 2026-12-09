@@ -11,7 +11,7 @@ const LanguageToggle = () => {
     <div
       role="group"
       aria-label={t("language.ariaLabel")}
-      className="flex items-center rounded-full border-2 border-pear text-base overflow-hidden"
+      className="flex items-center rounded-full border-2 border-pear text-sm md:text-base overflow-hidden"
     >
       {LANGUAGES.map((lng) => {
         const active = lng === current;

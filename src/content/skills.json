@@ -1,0 +1,28 @@
+{
+  "tools": [
+    { "name": "Unity", "icon": "unity" },
+    { "name": "Unreal Engine", "icon": "unreal" },
+    { "name": "C#", "icon": "csharp" },
+    { "name": "C++", "icon": "cpp" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Blender", "icon": "blender" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Jira", "icon": "jira" },
+    { "name": "QMetry", "icon": "qmetry" },
+    { "name": "Confluence", "icon": "confluence" },
+    { "name": "Slack", "icon": "slack" },
+    { "name": "React", "icon": "react" },
+    { "name": "HTML5", "icon": "html" },
+    { "name": "CSS3", "icon": "css" }
+  ],
+  "platforms": [
+    { "name": "PC", "icon": "windows" },
+    { "name": "PlayStation 4 / 5", "icon": "playstation" },
+    { "name": "Xbox One / Series X|S", "icon": "xbox" },
+    { "name": "Nintendo Switch", "icon": "nintendo" },
+    { "name": "Android", "icon": "android" },
+    { "name": "iOS", "icon": "apple" },
+    { "name": "WebGL", "icon": "webgl" },
+    { "name": "VR (Unreal Engine)", "icon": "vr" }
+  ]
+}

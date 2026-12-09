@@ -4,6 +4,7 @@ import { FaItchIo } from "react-icons/fa";
 
 import Card from "./Card.jsx";
 import IconLink from "./IconLink.jsx";
+import Reveal from "./Reveal.jsx";
 // Para agregar o editar un proyecto, cambia este archivo (no hace falta tocar este componente)
 import { projects } from "@/content/projects.json";
 
@@ -22,14 +23,13 @@ const Projects = () => {
       className="flex flex-col py-10 items-center w-full h-auto justify-center gap-y-10 text-center text-wrap"
     >
       <div className="gap-y-10 py-10 bg-softBlue rounded-xl mx-4 w-11/12">
-        <h2
-          id="projects-title"
-          className="section-title"
-        >
-          {t("projects.title")}
-        </h2>
+        <Reveal>
+          <h2 id="projects-title" className="section-title">
+            {t("projects.title")}
+          </h2>
+        </Reveal>
         <div className="py-8 px-4">
-          <ul className="flex flex-col md:flex-row md:flex-wrap justify-center items-center md:items-stretch gap-6 md:gap-10 lg:gap-20">
+          <ul className="flex flex-col gap-8 md:gap-10 max-w-5xl mx-auto">
             {projects.map((project) => {
               // Textos en el idioma actual; si faltan, se usan los de español
               const text = project[lang] ?? project.es;
@@ -41,6 +41,8 @@ const Projects = () => {
                   src={imageUrl(project.image)}
                   alt={text.alt}
                   engine={project.engine}
+                  roles={text.roles}
+                  highlights={text.highlights}
                 >
                   {project.itch && (
                     <IconLink href={project.itch} label={t("projects.itchLabel", { title: text.title })}>

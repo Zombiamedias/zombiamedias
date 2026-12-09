@@ -8,13 +8,31 @@
       "github": "https://github.com/Zombiamedias/Dig-Deeper",
       "es": {
         "title": "Echoes Of The Subconscious",
-        "text": "Plataforma 2D, desarrollé las mecánicas, el movimiento de la cámara y la interacción con los enemigos y su entorno",
-        "alt": "Portada del juego Echoes Of The Subconscious"
+        "text": "Plataformas 2D desarrollado en Unity. Me encargué de la programación de gameplay: el control del personaje, el comportamiento de la cámara y la interacción del jugador con los enemigos y el entorno.",
+        "alt": "Portada del juego Echoes Of The Subconscious",
+        "roles": [
+          "Gameplay Programmer",
+          "Diseño de mecánicas"
+        ],
+        "highlights": [
+          "Mecánicas de movimiento y acciones del jugador implementadas en C#.",
+          "Sistema de cámara que acompaña el desplazamiento del jugador por el nivel.",
+          "Lógica de interacción con enemigos y elementos del escenario."
+        ]
       },
       "en": {
         "title": "Echoes Of The Subconscious",
-        "text": "2D platformer. I developed the mechanics, the camera movement and the interaction with enemies and their environment",
-        "alt": "Cover art for the game Echoes Of The Subconscious"
+        "text": "2D platformer built in Unity. I owned the gameplay programming: character control, camera behavior, and how the player interacts with enemies and the environment.",
+        "alt": "Cover art for the game Echoes Of The Subconscious",
+        "roles": [
+          "Gameplay Programmer",
+          "Mechanics Design"
+        ],
+        "highlights": [
+          "Player movement and actions implemented in C#.",
+          "Camera system that follows the player through the level.",
+          "Interaction logic with enemies and level elements."
+        ]
       }
     },
     {
@@ -25,13 +43,35 @@
       "github": "https://github.com/dan-ruiz/gameJam2-grupo3",
       "es": {
         "title": "Truco o Trato: La Leyenda de Calabazo",
-        "text": "Desarrollé el patrullaje usando un mapeo de terreno a través del sistema NavMesh y un rango de los enemigos para que tengan su sistema de combate cuerpo a cuerpo o distancia según su rango de visión",
-        "alt": "Portada del juego Truco o Trato: La Leyenda de Calabazo"
+        "text": "Acción top-down en Unity 2D. Diseñé y programé la inteligencia artificial de los enemigos y su sistema de combate, para que cada tipo de enemigo tenga un comportamiento propio.",
+        "alt": "Portada del juego Truco o Trato: La Leyenda de Calabazo",
+        "roles": [
+          "Programador",
+          "IA de enemigos",
+          "Diseño de combate"
+        ],
+        "highlights": [
+          "IA basada en máquinas de estados (Idle → Patrol → Chase → Attack) con comportamiento distinto por tipo de enemigo.",
+          "Pathfinding con NavMesh para la navegación dinámica y las rutas de patrullaje.",
+          "Sistema de combate dual, cuerpo a cuerpo y a distancia, según el rango de visión del enemigo.",
+          "Animaciones de los enemigos integradas con Animator Controller."
+        ]
       },
       "en": {
         "title": "Truco o Trato: La Leyenda de Calabazo",
-        "text": "I developed enemy patrols using terrain mapping with the NavMesh system, plus an enemy range system so they switch between melee and ranged combat depending on their field of view",
-        "alt": "Cover art for the game Truco o Trato: La Leyenda de Calabazo"
+        "text": "Top-down action game in Unity 2D. I designed and programmed the enemy AI and its combat system, giving each enemy type its own behavior.",
+        "alt": "Cover art for the game Truco o Trato: La Leyenda de Calabazo",
+        "roles": [
+          "Programmer",
+          "Enemy AI",
+          "Combat Design"
+        ],
+        "highlights": [
+          "State machine AI (Idle → Patrol → Chase → Attack) with distinct behavior per enemy type.",
+          "NavMesh pathfinding for dynamic navigation and patrol routes.",
+          "Dual combat system, melee and ranged, driven by each enemy's vision range.",
+          "Enemy animations integrated with Animator Controller."
+        ]
       }
     },
     {
@@ -42,13 +82,29 @@
       "github": "https://github.com/Adriana-94/Videojuegos",
       "es": {
         "title": "Nectar Quest",
-        "text": "Lideré desde el tipo de juego hasta la mecánica desde su creación, y elegí el arte que se usó en el juego para el rendimiento",
-        "alt": "Animación del juego Nectar Quest"
+        "text": "Lideré el proyecto desde la fase de concepto: definí el género y la mecánica principal, y dirigí las decisiones de arte pensando en el rendimiento del juego.",
+        "alt": "Animación del juego Nectar Quest",
+        "roles": [
+          "Líder de proyecto",
+          "Game Design"
+        ],
+        "highlights": [
+          "Definición del género y de la mecánica principal desde la preproducción.",
+          "Selección de assets de arte priorizando el rendimiento."
+        ]
       },
       "en": {
         "title": "Nectar Quest",
-        "text": "I led the project from the choice of genre to the core mechanics from day one, and picked the game's art with performance in mind",
-        "alt": "Animation from the game Nectar Quest"
+        "text": "I led the project from the concept phase: defined the genre and the core mechanic, and drove art decisions with the game's performance in mind.",
+        "alt": "Animation from the game Nectar Quest",
+        "roles": [
+          "Project Lead",
+          "Game Design"
+        ],
+        "highlights": [
+          "Defined the genre and core mechanic from pre-production.",
+          "Selected art assets with performance as a priority."
+        ]
       }
     }
   ]

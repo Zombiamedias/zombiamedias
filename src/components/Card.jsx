@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { FaUnity } from "react-icons/fa6";
 
+import Reveal from "./Reveal.jsx";
+
 // Insignias del motor del juego, en la esquina inferior derecha de la foto.
 // Para otro motor (p. ej. Unreal), agrega su ícono aquí y su texto en
 // content/site.json → projects.engines.
@@ -8,22 +10,24 @@ const engineIcons = {
   unity: FaUnity,
 };
 
-// Tarjeta de proyecto. Va dentro de un <ul>, por eso el elemento raíz es <li>.
-// En celular es una tarjeta lateral (foto a la izquierda); desde md, vertical.
-const Card = ({ title, text, src, alt, engine, children }) => {
+// Tarjeta de proyecto horizontal. Va dentro de un <ul>, por eso el elemento raíz es <li>.
+// En celular la imagen va arriba a todo el ancho (no se recorta);
+// desde md, la imagen va a la izquierda y el texto a la derecha.
+const Card = ({ title, text, src, alt, engine, roles = [], highlights = [], children }) => {
   const { t } = useTranslation();
   const EngineIcon = engineIcons[engine];
   const badge = EngineIcon && { Icon: EngineIcon, label: t(`projects.engines.${engine}`) };
 
   return (
-    <li className="w-full md:w-auto">
-      <article className="flex flex-row md:flex-col w-full max-w-xl md:max-w-80 rounded-lg overflow-hidden bg-limeGreen transition-all duration-200 m-auto shadow-xl shadow-softCyan text-left md:text-center">
-        <div className="relative w-2/5 md:w-full shrink-0 overflow-hidden">
+    <Reveal as="li" className="w-full">
+      <article className="group flex flex-col md:flex-row w-full rounded-xl overflow-hidden bg-limeGreen shadow-xl shadow-softCyan/60 text-left">
+        <div className="relative md:w-2/5 shrink-0 overflow-hidden bg-night md:flex md:items-center">
+          {/* 16:9 en todos los tamaños: los banners horizontales se ven completos */}
           <img
             src={src}
             alt={alt}
             loading="lazy"
-            className="w-full h-full min-h-[180px] md:min-h-0 md:h-[200px] object-cover transition-all origin-center duration-[0.3s] hover:scale-110"
+            className="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-105"
           />
           {badge && (
             <span
@@ -35,19 +39,29 @@ const Card = ({ title, text, src, alt, engine, children }) => {
             </span>
           )}
         </div>
-        <div className="flex flex-col justify-between p-3 md:p-4">
-          <div>
-            <h3 className="font-space font-bold text-lg md:text-[1.5em] leading-tight text-night mt-0 mb-2 mx-0">
-              {title}
-            </h3>
-            <p className="font-space font-semibold text-sm md:text-base text-night mt-0 mb-3 md:mb-4 mx-0">
-              {text}
-            </p>
-          </div>
-          <div className="flex justify-start md:justify-center gap-4 md:gap-10">{children}</div>
+        <div className="flex flex-col gap-3 p-5 md:p-6 font-space text-night">
+          <h3 className="font-bold text-xl md:text-2xl leading-tight">{title}</h3>
+          {roles.length > 0 && (
+            <ul className="flex flex-wrap gap-2" aria-label={t("projects.roles")}>
+              {roles.map((role) => (
+                <li key={role} className="rounded-full bg-darkViolet text-pear text-xs md:text-sm font-bold px-3 py-1">
+                  {role}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="font-semibold text-sm md:text-base leading-relaxed">{text}</p>
+          {highlights.length > 0 && (
+            <ul className="list-disc pl-5 space-y-1 text-sm md:text-base leading-relaxed marker:text-darkViolet">
+              {highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-auto pt-2 flex gap-4">{children}</div>
         </div>
       </article>
-    </li>
+    </Reveal>
   );
 };
 

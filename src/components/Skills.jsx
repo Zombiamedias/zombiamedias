@@ -1,54 +1,131 @@
 import { useTranslation } from "react-i18next";
-import { TbBrandCSharp } from "react-icons/tb";
-import { IoLogoJavascript } from "react-icons/io";
-import { FaUnity, FaReact } from "react-icons/fa6";
-import { SiTailwindcss, SiHtml5, SiMysql } from "react-icons/si";
-import { FaCss3Alt } from "react-icons/fa";
+import { FaUnity, FaSlack, FaGitAlt, FaWindows, FaPlaystation, FaXbox, FaAndroid, FaApple } from "react-icons/fa";
+import { BsNintendoSwitch } from "react-icons/bs";
+import { TbBrandCSharp, TbChecklist, TbCardboards, TbTool } from "react-icons/tb";
+import {
+  SiUnrealengine,
+  SiCplusplus,
+  SiJavascript,
+  SiBlender,
+  SiJira,
+  SiConfluence,
+  SiReact,
+  SiHtml5,
+  SiCss3,
+  SiWebgl,
+} from "react-icons/si";
 
-const skills = [
-  { name: "Tailwind CSS", Icon: SiTailwindcss },
-  { name: "JavaScript", Icon: IoLogoJavascript },
-  { name: "C#", Icon: TbBrandCSharp },
-  { name: "Unity", Icon: FaUnity },
-  { name: "React", Icon: FaReact },
-  { name: "HTML5", Icon: SiHtml5 },
-  { name: "CSS3", Icon: FaCss3Alt },
-  { name: "MySQL", Icon: SiMysql },
-];
+import Reveal from "./Reveal.jsx";
+// Para agregar o quitar habilidades, edita este archivo (o usa el panel /admin)
+import { tools, platforms } from "@/content/skills.json";
 
-// Panal de 3 - 2 - 3 hexágonos (8 habilidades)
-const rows = [skills.slice(0, 3), skills.slice(3, 5), skills.slice(5, 8)];
+// Íconos disponibles. En skills.json cada habilidad usa una de estas claves en "icon".
+// Para un ícono nuevo: impórtalo de react-icons y agrégalo aquí (y en public/admin/config.yml).
+const icons = {
+  unity: FaUnity,
+  unreal: SiUnrealengine,
+  csharp: TbBrandCSharp,
+  cpp: SiCplusplus,
+  javascript: SiJavascript,
+  blender: SiBlender,
+  git: FaGitAlt,
+  jira: SiJira,
+  qmetry: TbChecklist,
+  confluence: SiConfluence,
+  slack: FaSlack,
+  react: SiReact,
+  html: SiHtml5,
+  css: SiCss3,
+  windows: FaWindows,
+  playstation: FaPlaystation,
+  xbox: FaXbox,
+  nintendo: BsNintendoSwitch,
+  android: FaAndroid,
+  apple: FaApple,
+  webgl: SiWebgl,
+  vr: TbCardboards,
+};
+
+// Repite la lista hasta tener al menos 16 escudos, para que la fila
+// siempre sea más ancha que la pantalla y el loop no deje huecos.
+function fillRow(items) {
+  if (items.length === 0) return [];
+  const row = [...items];
+  while (row.length < 16) row.push(...items);
+  return row;
+}
+
+// Un escudo: borde amarillo, aro violeta e ícono al centro.
+// Al pasar el mouse crece y aparece el nombre debajo.
+const Shield = ({ name, icon }) => {
+  const Icon = icons[icon] ?? TbTool;
+  return (
+    <div className="group relative flex flex-col items-center mx-2.5 md:mx-5">
+      <div className="relative w-24 h-28 md:w-32 md:h-36 transition-transform duration-300 ease-out group-hover:scale-125 group-hover:-translate-y-1">
+        <div className="shield-shape absolute inset-0 bg-pear transition-colors duration-300 group-hover:bg-limeGreen" />
+        <div className="shield-shape absolute inset-[4px] bg-darkViolet" />
+        <div className="shield-shape absolute inset-[8px] bg-night flex items-center justify-center pb-3">
+          <Icon
+            aria-hidden="true"
+            className="text-5xl md:text-6xl text-softCyan transition-colors duration-300 group-hover:text-pear"
+          />
+        </div>
+      </div>
+      <span className="pointer-events-none absolute -bottom-9 whitespace-nowrap rounded-md bg-pear text-night font-space font-bold text-xs md:text-sm px-2 py-0.5 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+        {name}
+      </span>
+    </div>
+  );
+};
+
+// Fila en loop infinito: la lista va dos veces seguidas y se desplaza un 50%.
+// Se detiene al pasar el mouse. Con "reducir movimiento" se muestra quieta.
+const Marquee = ({ label, items, reverse = false }) => {
+  const row = fillRow(items);
+  if (row.length === 0) return null;
+  return (
+    <div className="w-full">
+      <h3 className="font-pixel text-softCyan text-xl md:text-2xl text-center">{label}</h3>
+      {/* Lista para lectores de pantalla (los escudos animados se ocultan) */}
+      <ul className="sr-only">
+        {items.map((item) => (
+          <li key={item.name}>{item.name}</li>
+        ))}
+      </ul>
+      <div className="marquee" aria-hidden="true">
+        <div
+          className={`marquee-track ${reverse ? "marquee-reverse" : ""}`}
+          style={{ "--marquee-duration": `${row.length * 2.5}s` }}
+        >
+          {[...row, ...row].map((item, i) => (
+            <div key={i} className={i >= items.length ? "marquee-copy" : undefined}>
+              <Shield {...item} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Skills = () => {
   const { t } = useTranslation();
 
   return (
     <section
+      id="Skills"
       aria-labelledby="skills-title"
-      className="flex flex-col place-items-center px-4 py-20 md:p-20 gap-y-6"
+      className="flex flex-col items-center py-16 md:py-20 gap-y-6 overflow-hidden"
     >
-      <h2
-        id="skills-title"
-        className="section-title py-[24px] px-0"
-      >
-        {t("skills.title")}
-      </h2>
-      <div className="flex flex-col justify-center w-full">
-        {rows.map((row, i) => (
-          <ul key={i} className="flex justify-center my-2 place-items-center">
-            {row.map(({ name, Icon }) => (
-              <li
-                key={name}
-                title={name}
-                className="hex-cell flex place-items-center justify-center mx-2 md:mx-[1em] my-0 overflow-hidden ssm:w-[6rem] ssm:h-[6.9rem] md:w-[6vw] md:h-[6vw] text-center text-softCyan bg-night hover:scale-110 hover:bg-softCyan hover:text-night"
-              >
-                <Icon aria-hidden="true" className="text-[3rem] md:text-[2.5vw]" />
-                <span className="sr-only">{name}</span>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
+      <Reveal className="w-full px-4">
+        <h2 id="skills-title" className="section-title">
+          {t("skills.title")}
+        </h2>
+      </Reveal>
+      <Reveal className="w-full flex flex-col gap-6">
+        <Marquee label={t("skills.tools")} items={tools} />
+        <Marquee label={t("skills.platforms")} items={platforms} reverse />
+      </Reveal>
     </section>
   );
 };

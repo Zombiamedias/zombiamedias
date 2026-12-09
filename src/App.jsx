@@ -13,12 +13,12 @@ const App = () => {
       <Navbar />
       <main>
         <Hero />
+        <AboutMe />
         {/* Experiencia y Videos solo aparecen si su archivo en src/content tiene datos */}
         <Experience />
         <Projects />
         <Videos />
         <Skills />
-        <AboutMe />
       </main>
       <Footer />
     </div>

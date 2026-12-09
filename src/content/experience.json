@@ -1,3 +1,142 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "qa-cosmetics",
+      "type": "work",
+      "url": "",
+      "start": "2026-04",
+      "end": "",
+      "tags": [
+        "Jira",
+        "QMetry",
+        "Confluence",
+        "Unreal Engine",
+        "Unity"
+      ],
+      "es": {
+        "role": "Quality Engineer · QA de Cosméticos",
+        "organization": "EPAM · Cliente AAA",
+        "description": "Me aseguro de que los skins y accesorios de un juego multijugador AAA se vean y funcionen bien en todas las plataformas antes de llegar a los jugadores.",
+        "highlights": [
+          "Reviso unos 300 cosméticos por semana en 8 plataformas: PC, consolas y móviles.",
+          "Encuentro y reporto errores visuales: piezas que atraviesan el personaje (clipping), texturas que faltan o fallos de renderizado.",
+          "Pruebo cada objeto en menús y en partidas reales para ver cómo se mueve y cómo se ve en acción.",
+          "Escribí la guía de reporte de bugs que hoy usa todo el equipo, reconocida en la oficina de Bogotá."
+        ]
+      },
+      "en": {
+        "role": "Quality Engineer · Cosmetics QA",
+        "organization": "EPAM · AAA Client",
+        "description": "I make sure skins and accessories in an AAA multiplayer game look and work right on every platform before they reach players.",
+        "highlights": [
+          "Review around 300 cosmetics per week across 8 platforms: PC, consoles, and mobile.",
+          "Find and report visual bugs: parts clipping through the character, missing textures, or rendering glitches.",
+          "Test every item in menus and in real matches to see how it moves and looks in action.",
+          "Wrote the bug reporting guide the whole team uses today, recognized by the Bogotá office."
+        ]
+      }
+    },
+    {
+      "id": "qa-performance",
+      "type": "work",
+      "url": "",
+      "start": "2025-05",
+      "end": "2026-04",
+      "tags": [
+        "Jira",
+        "Confluence",
+        "Slack",
+        "Unreal Engine VR"
+      ],
+      "es": {
+        "role": "Quality Engineer · QA de Rendimiento",
+        "organization": "EPAM · Cliente AAA",
+        "description": "Jugaba a diario los títulos del cliente buscando problemas de rendimiento, dentro de un equipo de más de 100 testers.",
+        "highlights": [
+          "3 sesiones de juego al día buscando caídas de FPS, fallos de gameplay y errores propios de cada plataforma.",
+          "Dejaba listas las consolas y los móviles cada mañana con la build más reciente.",
+          "Programé los controles de realidad virtual de un prototipo interno en Unreal Engine.",
+          "Ayudé a crear el proceso de reporte de bugs del equipo, que hizo más fácil la llegada de nuevos integrantes."
+        ]
+      },
+      "en": {
+        "role": "Quality Engineer · Performance QA",
+        "organization": "EPAM · AAA Client",
+        "description": "Played the client's titles every day hunting for performance issues, as part of a team of 100+ testers.",
+        "highlights": [
+          "3 play sessions a day looking for FPS drops, gameplay bugs, and platform-specific issues.",
+          "Got consoles and mobile devices ready every morning with the latest build.",
+          "Programmed the VR controls for an internal Unreal Engine prototype.",
+          "Helped build the team's bug reporting process, making it easier for new members to get up to speed."
+        ]
+      }
+    },
+    {
+      "id": "epam-learning",
+      "type": "education",
+      "url": "",
+      "start": "2025-05",
+      "end": "2025-05",
+      "tags": [],
+      "es": {
+        "role": "Functional Testing for Game Testers",
+        "organization": "EPAM Learning",
+        "description": "Fundamentos de testing funcional aplicado a videojuegos.",
+        "highlights": []
+      },
+      "en": {
+        "role": "Functional Testing for Game Testers",
+        "organization": "EPAM Learning",
+        "description": "Fundamentals of functional testing applied to video games.",
+        "highlights": []
+      }
+    },
+    {
+      "id": "generation-unity",
+      "type": "education",
+      "url": "",
+      "start": "2024-09",
+      "end": "2024-12",
+      "tags": [
+        "C#",
+        "Unity"
+      ],
+      "es": {
+        "role": "Unity Developer",
+        "organization": "Generation Colombia",
+        "description": "Programa intensivo de C#, programación orientada a objetos, Unity, físicas, sistemas de UI y arquitectura de juegos.",
+        "highlights": []
+      },
+      "en": {
+        "role": "Unity Developer",
+        "organization": "Generation Colombia",
+        "description": "Intensive program covering C#, object-oriented programming, Unity, physics, UI systems, and game architecture.",
+        "highlights": []
+      }
+    },
+    {
+      "id": "digital-house",
+      "type": "education",
+      "url": "",
+      "start": "2023-09",
+      "end": "2024-04",
+      "tags": [
+        "JavaScript",
+        "React",
+        "Git"
+      ],
+      "es": {
+        "role": "FullStack Web Developer",
+        "organization": "Digital House",
+        "description": "Lógica de programación, control de versiones con Git, JavaScript, React y desarrollo colaborativo.",
+        "highlights": []
+      },
+      "en": {
+        "role": "FullStack Web Developer",
+        "organization": "Digital House",
+        "description": "Programming logic, version control with Git, JavaScript, React, and collaborative development.",
+        "highlights": []
+      }
+    }
+  ]
 }

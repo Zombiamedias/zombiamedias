@@ -6,10 +6,9 @@
       "projects": "Proyectos",
       "about": "Sobre mí",
       "contact": "Contacto",
-      "openMenu": "Abrir menú",
-      "closeMenu": "Cerrar menú",
       "experience": "Experiencia",
-      "videos": "Videos"
+      "videos": "Videos",
+      "skills": "Habilidades"
     },
     "language": {
       "ariaLabel": "Idioma",
@@ -31,15 +30,39 @@
       "githubLabel": "Código de {{title}} en GitHub",
       "engines": {
         "unity": "Hecho en Unity"
-      }
+      },
+      "roles": "Mi rol"
     },
     "skills": {
-      "title": "Habilidades y Tecnologías"
+      "title": "HABILIDADES",
+      "tools": "Herramientas y lenguajes",
+      "platforms": "Plataformas"
     },
     "about": {
-      "title": "TU PROGRAMADOR",
+      "title": "SOBRE MÍ",
+      "kicker": "Game developer enfocado en game design",
+      "headline": "Diseño las reglas que hacen que un juego se sienta bien.",
       "photoAlt": "Foto de Michael Martínez",
-      "text": "Soy Michael Martínez, desarrollador de videojuegos y full-stack developer colombiano. Desde 2022, cuando descubrí mi pasión por la programación, me he dedicado a explorar este mundo a través de cursos y proyectos personales. Actualmente, en Digital House y en mis propias creaciones, aplico habilidades en C#, JavaScript y diseño de videojuegos para crear experiencias interactivas que emocionen a los jugadores. Me encantan los desafíos y siempre busco maneras creativas de resolver problemas, aportando valor a la industria del gaming."
+      "text": "Hola, soy Michael, en internet me conocen como **Zombidev**. Me obsesiona una pregunta: ¿por qué este juego se siente bien al jugarlo? Para responderla, construyo. He publicado **más de 4 proyectos en Unity**, entre plataformas, combate top-down y endless runner, diseñando mecánicas, IA de enemigos y sistemas de combate desde el primer prototipo hasta la build final.\n\nMi otra escuela es el **QA en la industria AAA**. Desde 2025 trabajo como Quality Engineer en EPAM para un cliente AAA, analizando builds y assets en 8 plataformas, desde PC y consolas hasta móviles. Ahí aprendí a pensar como jugador y como equipo de producción al mismo tiempo: dónde se rompe una mecánica, qué hace que algo se sienta injusto y cómo un detalle visual cambia toda la experiencia.\n\nHoy junto todo eso en el **game design**: aterrizo ideas en un GDD, prototipo rápido, balanceo y pruebo hasta encontrar la diversión. Mi próximo nivel es llevar ese criterio a un estudio donde pueda diseñar experiencias que los jugadores recuerden.",
+      "stats": [
+        {
+          "value": "4+",
+          "label": "proyectos en Unity"
+        },
+        {
+          "value": "1+ año",
+          "label": "en QA AAA"
+        },
+        {
+          "value": "8",
+          "label": "plataformas"
+        },
+        {
+          "value": "C# · Unity",
+          "label": "y Unreal VR"
+        }
+      ],
+      "cta": "Contáctame"
     },
     "footer": {
       "title": "Contáctame",
@@ -51,8 +74,10 @@
       "present": "Actualidad",
       "types": {
         "work": "Trabajo",
-        "project": "Proyecto actual"
-      }
+        "project": "Proyecto",
+        "education": "Formación"
+      },
+      "tools": "Herramientas"
     },
     "videos": {
       "title": "VIDEOS",
@@ -67,10 +92,9 @@
       "projects": "Projects",
       "about": "About Me",
       "contact": "Contact Me",
-      "openMenu": "Open menu",
-      "closeMenu": "Close menu",
       "experience": "Experience",
-      "videos": "Videos"
+      "videos": "Videos",
+      "skills": "Skills"
     },
     "language": {
       "ariaLabel": "Language",
@@ -92,15 +116,39 @@
       "githubLabel": "{{title}} source code on GitHub",
       "engines": {
         "unity": "Made with Unity"
-      }
+      },
+      "roles": "My role"
     },
     "skills": {
-      "title": "Skills & Technologies"
+      "title": "SKILLS",
+      "tools": "Tools and languages",
+      "platforms": "Platforms"
     },
     "about": {
       "title": "ABOUT ME",
+      "kicker": "Game developer focused on game design",
+      "headline": "I design the rules that make a game feel good.",
       "photoAlt": "Photo of Michael Martínez",
-      "text": "I'm Michael Martínez, a Colombian game developer and full-stack developer. Since 2022, when I discovered my passion for programming, I've been exploring this world through courses and personal projects. Currently, at Digital House and in my own creations, I apply my skills in C#, JavaScript and game design to build interactive experiences that excite players. I love challenges and I'm always looking for creative ways to solve problems, bringing value to the gaming industry."
+      "text": "Hi, I'm Michael, known online as **Zombidev**. One question drives me: why does this game feel good to play? To answer it, I build. I've shipped **4+ Unity projects** across platformer, top-down combat, and endless runner genres, designing mechanics, enemy AI, and combat systems from the first prototype to the final build.\n\nMy other school is **AAA quality assurance**. Since 2025 I've worked as a Quality Engineer at EPAM for an AAA client, analyzing builds and assets across 8 platforms, from PC and consoles to mobile. It taught me to think like a player and like a production team at the same time: where a mechanic breaks, what makes something feel unfair, and how a single visual detail changes the whole experience.\n\nToday I bring all of that into **game design**: turning ideas into a GDD, prototyping fast, balancing, and playtesting until the fun shows up. My next level is bringing that mindset to a studio where I can design experiences players remember.",
+      "stats": [
+        {
+          "value": "4+",
+          "label": "Unity projects"
+        },
+        {
+          "value": "1+ year",
+          "label": "in AAA QA"
+        },
+        {
+          "value": "8",
+          "label": "platforms"
+        },
+        {
+          "value": "C# · Unity",
+          "label": "and Unreal VR"
+        }
+      ],
+      "cta": "Contact me"
     },
     "footer": {
       "title": "Contact Me",
@@ -112,8 +160,10 @@
       "present": "Present",
       "types": {
         "work": "Work",
-        "project": "Current project"
-      }
+        "project": "Project",
+        "education": "Education"
+      },
+      "tools": "Tools"
     },
     "videos": {
       "title": "VIDEOS",
