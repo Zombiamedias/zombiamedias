@@ -1,0 +1,223 @@
+# Configuración del panel de contenido (Sveltia CMS) → https://sveltiacms.app/docs
+# El panel edita los archivos de src/content y guarda cada cambio como un commit
+# en la rama main. Netlify publica la página automáticamente después de cada commit.
+
+backend:
+  name: github
+  repo: Zombiamedias/zombiamedias
+  branch: main
+
+# Imágenes subidas desde el panel (portadas de proyectos)
+media_folder: public/images/projects
+public_folder: /images/projects
+
+# Campos comunes reutilizados en los dos idiomas (anclas YAML: &nombre / *nombre)
+x-site-fields: &site_fields
+  - { name: brand, label: "Nombre de marca (header y copyright)", widget: string }
+  - name: nav
+    label: Menú
+    widget: object
+    collapsed: true
+    fields:
+      - { name: experience, label: Experiencia, widget: string }
+      - { name: projects, label: Proyectos, widget: string }
+      - { name: videos, label: Videos, widget: string }
+      - { name: about, label: Sobre mí, widget: string }
+      - { name: skills, label: Habilidades, widget: string }
+      - { name: contact, label: Contacto, widget: string }
+      - { name: ariaLabel, label: "Nombre del menú (lector de pantalla)", widget: string }
+  - name: language
+    label: Botón de idioma
+    widget: object
+    collapsed: true
+    fields:
+      - { name: ariaLabel, label: "Nombre del grupo (lector de pantalla)", widget: string }
+      - { name: es, label: "Nombre del español", widget: string }
+      - { name: en, label: "Nombre del inglés", widget: string }
+  - name: hero
+    label: Encabezado (video)
+    widget: object
+    collapsed: true
+    fields:
+      - { name: title, label: "Palabra fija (Game)", widget: string }
+      - name: words
+        label: Palabras animadas
+        label_singular: Palabra
+        widget: list
+        field: { name: word, label: Palabra, widget: string }
+      - { name: srText, label: "Texto para lectores de pantalla", widget: string, hint: "Las palabras animadas en una frase, p. ej. Developer, Design y Tester" }
+  - name: experience
+    label: Sección Experiencia
+    widget: object
+    collapsed: true
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: present, label: "Texto para fecha actual", widget: string }
+      - { name: tools, label: "Lista de herramientas (lector de pantalla)", widget: string }
+      - name: types
+        label: Etiquetas
+        widget: object
+        fields:
+          - { name: work, label: Trabajo, widget: string }
+          - { name: project, label: Proyecto, widget: string }
+          - { name: education, label: Formación, widget: string }
+  - name: projects
+    label: Sección Proyectos
+    widget: object
+    collapsed: true
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: roles, label: "Lista de roles (lector de pantalla)", widget: string }
+      - { name: itchLabel, label: "Botón itch.io (lector de pantalla)", widget: string, hint: "{{title}} se reemplaza por el nombre del proyecto" }
+      - { name: githubLabel, label: "Botón GitHub (lector de pantalla)", widget: string, hint: "{{title}} se reemplaza por el nombre del proyecto" }
+      - name: engines
+        label: Insignias de motor
+        widget: object
+        fields:
+          - { name: unity, label: Unity, widget: string }
+  - name: videos
+    label: Sección Videos
+    widget: object
+    collapsed: true
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: play, label: "Botón reproducir (lector de pantalla)", widget: string, hint: "{{title}} se reemplaza por el título del video" }
+      - { name: channel, label: "Botón del canal", widget: string }
+  - name: skills
+    label: Sección Habilidades
+    widget: object
+    collapsed: true
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: tools, label: "Título fila de herramientas", widget: string }
+      - { name: platforms, label: "Título fila de plataformas", widget: string }
+  - name: about
+    label: Sección Sobre mí
+    widget: object
+    collapsed: true
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: kicker, label: "Frase pequeña sobre el título", widget: string }
+      - { name: headline, label: "Frase principal", widget: string }
+      - { name: photoAlt, label: "Descripción de la foto", widget: string }
+      - { name: text, label: Texto, widget: text, hint: "Deja una línea en blanco entre párrafos. **texto** se resalta en verde." }
+      - name: stats
+        label: Números destacados
+        label_singular: Número
+        widget: list
+        summary: "{{value}} {{label}}"
+        fields:
+          - { name: value, label: "Valor (p. ej. 4+)", widget: string }
+          - { name: label, label: Descripción, widget: string }
+      - { name: cta, label: "Botón de contacto", widget: string }
+  - name: footer
+    label: Footer
+    widget: object
+    collapsed: true
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: email, label: "Botón de correo (lector de pantalla)", widget: string }
+      - { name: copyright, label: Copyright, widget: string, hint: "{{year}} = año actual, {{brand}} = nombre de marca" }
+
+x-skill-fields: &skill_fields
+  - { name: name, label: Nombre, widget: string }
+  - { name: icon, label: Ícono, widget: select, options: [unity, unreal, csharp, cpp, javascript, blender, git, jira, qmetry, confluence, slack, react, html, css, windows, playstation, xbox, nintendo, android, apple, webgl, vr], hint: "Para un ícono nuevo hay que agregarlo en src/components/Skills.jsx" }
+
+x-project-text: &project_text
+  - { name: title, label: Título, widget: string }
+  - { name: text, label: Descripción, widget: text }
+  - { name: roles, label: "Tus roles", label_singular: Rol, widget: list, required: false, field: { name: role, label: Rol, widget: string } }
+  - { name: highlights, label: "Logros o tareas", label_singular: Punto, widget: list, required: false, field: { name: highlight, label: Punto, widget: text } }
+  - { name: alt, label: "Descripción de la imagen", widget: string }
+
+x-experience-text: &experience_text
+  - { name: role, label: "Cargo, rol o curso", widget: string }
+  - { name: organization, label: "Empresa o institución", widget: string, hint: "Por NDA puedes usar p. ej. EPAM · Cliente AAA" }
+  - { name: description, label: Descripción, widget: text, required: false }
+  - { name: highlights, label: "Logros o tareas", label_singular: Punto, widget: list, required: false, field: { name: highlight, label: Punto, widget: text } }
+
+x-video-text: &video_text
+  - { name: title, label: Título, widget: string }
+  - { name: summary, label: "Resumen o nota", widget: text, required: false }
+
+collections:
+  - name: content
+    label: Contenido
+    files:
+      - name: experience
+        label: Experiencia
+        file: src/content/experience.json
+        fields:
+          - name: items
+            label: Experiencia
+            label_singular: Experiencia
+            widget: list
+            summary: "{{start}} — {{es.role}}"
+            fields:
+              - { name: id, label: "ID (sin espacios)", widget: string, hint: "Identificador único, p. ej. epam-tester" }
+              - name: type
+                label: Tipo
+                widget: select
+                options:
+                  - { label: Trabajo, value: work }
+                  - { label: Proyecto, value: project }
+                  - { label: Formación, value: education }
+              - { name: url, label: "Enlace (opcional)", widget: string, required: false }
+              - { name: start, label: "Inicio (AAAA-MM)", widget: string, pattern: ['^\d{4}-\d{2}$', "Usa el formato AAAA-MM, p. ej. 2025-06"] }
+              - { name: end, label: "Fin (AAAA-MM, vacío si sigue en curso)", widget: string, required: false, hint: "Si es el mismo mes del inicio, se muestra una sola fecha" }
+              - { name: tags, label: "Herramientas (opcional)", label_singular: Herramienta, widget: list, required: false, field: { name: tag, label: Herramienta, widget: string } }
+              - { name: es, label: Español, widget: object, fields: *experience_text }
+              - { name: en, label: Inglés, widget: object, fields: *experience_text }
+
+      - name: projects
+        label: Proyectos
+        file: src/content/projects.json
+        fields:
+          - name: projects
+            label: Proyectos
+            label_singular: Proyecto
+            widget: list
+            summary: "{{es.title}}"
+            fields:
+              - { name: id, label: "ID (sin espacios)", widget: string, hint: "Identificador único, p. ej. nectar-quest" }
+              - name: engine
+                label: Motor
+                widget: select
+                required: false
+                options:
+                  - { label: Unity, value: unity }
+              - { name: image, label: Imagen, widget: image }
+              - { name: itch, label: "Enlace a itch.io (opcional)", widget: string, required: false }
+              - { name: github, label: "Enlace a GitHub (opcional)", widget: string, required: false }
+              - { name: es, label: Español, widget: object, fields: *project_text }
+              - { name: en, label: Inglés, widget: object, fields: *project_text }
+
+      - name: videos
+        label: Videos
+        file: src/content/videos.json
+        fields:
+          - { name: channel, label: "Enlace a tu canal de YouTube (opcional)", widget: string, required: false }
+          - name: videos
+            label: Videos
+            label_singular: Video
+            widget: list
+            summary: "{{date}} — {{es.title}}"
+            fields:
+              - { name: youtubeId, label: "ID del video de YouTube", widget: string, hint: "Lo que va después de v= en el enlace, p. ej. youtube.com/watch?v=ABC123 → ABC123" }
+              - { name: date, label: "Fecha (AAAA-MM-DD)", widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', "Usa el formato AAAA-MM-DD"] }
+              - { name: es, label: Español, widget: object, fields: *video_text }
+              - { name: en, label: Inglés, widget: object, fields: *video_text }
+
+      - name: skills
+        label: Habilidades
+        file: src/content/skills.json
+        fields:
+          - { name: tools, label: "Herramientas y lenguajes", label_singular: Habilidad, widget: list, summary: "{{name}}", fields: *skill_fields }
+          - { name: platforms, label: Plataformas, label_singular: Plataforma, widget: list, summary: "{{name}}", fields: *skill_fields }
+
+      - name: site
+        label: Textos del sitio
+        file: src/content/site.json
+        fields:
+          - { name: es, label: Español, widget: object, fields: *site_fields }
+          - { name: en, label: Inglés, widget: object, fields: *site_fields }
