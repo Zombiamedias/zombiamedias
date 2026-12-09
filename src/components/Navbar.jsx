@@ -1,100 +1,72 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { AiOutlineClose } from "react-icons/ai";
 import { FaBars } from "react-icons/fa";
 import LogoWhite from "@/assets/images/LogoWhite.png";
 
+// Una sola lista de enlaces para el menú de escritorio y el de celular
+const links = [
+  { href: "#Projects", label: "Projects" },
+  { href: "#About", label: "About Me" },
+  { href: "#Contact", label: "Contact Me" },
+];
 
 const Navbar = () => {
-  
-  const [toggle, setToggle] = useState(false);
-  function openMenu() {
-    setToggle(true);
-  }
-  function closeMenu() {
-    setToggle(false);
-  }
+  const [open, setOpen] = useState(false);
+
   return (
-    <article className="bg-[#260273] text-[#def244] font-pixel h-auto">
-      <nav className="flex items-center justify-between align-middle p-7 lg:flex-row text-xl ">
-        <li className="w-2/5 flex flex-1 align-middle justify-start ">
-          <img
-            src={LogoWhite}
-            alt="Logo White"
-            className=" size-auto w-8 h-12 px-0 py-0 m-0  "
-          />
-          <span className="text-[#def244] p-2 select-none">
-            Michael Martinez
-          </span>
-        </li>
-        <li className="flex-1  items-center justify-center w-3/5 h-auto gap-20 text-darkViolet no-underline ">
-          <div className="ssm:hidden lg:flex space-x-5 justify-around items-end">
-            <a
-              href="#Projects"
-              className=" text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150"
-            >
-              Projects
-            </a>
-            {/* <a id="Experience" href="#" className="text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150">EXPERIENCIA</a> */}
-            <a
-              href="#About"
-              className=" text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150"
-            >
-              About Me
-            </a>
-            <a
-              href="#Contact"
-              className=" text-[#def244] px-3 py-2 rounded-full hover:bg-[#4f46e5] transition delay-150"
-            >
-              Contact Me
-            </a>
-          </div>
-        </li>
-        <div className="ssm:block lg:hidden flex-none ">
-          {toggle ? (
-            <AiOutlineClose
-              onClick={closeMenu}
-              size={35}
-              className="text-[#def244] cursor-pointer"
-            />
-          ) : (
-            <FaBars onClick={openMenu} size={35} className="text-[#def244]" />
-          )}
+    <header className="bg-darkViolet text-pear font-pixel">
+      <nav aria-label="Principal" className="flex items-center justify-between p-7 text-xl">
+        <div className="flex flex-1 items-center">
+          {/* alt vacío: el logo es decorativo, el nombre ya está al lado */}
+          <img src={LogoWhite} alt="" className="w-8 h-12" />
+          <span className="p-2 select-none">Michael Martinez</span>
         </div>
+
+        {/* Menú de escritorio */}
+        <ul className="hidden lg:flex flex-1 justify-around">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="px-3 py-2 rounded-full hover:bg-softBlue transition delay-150"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Botón del menú de celular */}
+        <button
+          type="button"
+          className="lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <AiOutlineClose size={35} /> : <FaBars size={35} />}
+        </button>
       </nav>
-      <div className="ssm:block lx:hidden">
-        {toggle ? (
-          <div className="flex flex-col text-center justify-items-center">
-            <a
-              href="#Projects"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
-            >
-              Projects
-            </a>
-            {/* <a
-              href="#"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
-            >
-              EXPERIENCIA
-            </a> */}
-            <a
-              href="#About"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
-            >
-              About Me
-            </a>
-            <a
-              href="#Contact"
-              className=" text-[#def244] px-3 py-2 w-full hover:bg-[#4f46e5] transition delay-150"
-            >
-              Contact Me
-            </a>
-          </div>
-        ) : (
-          <div></div>
-        )}
-      </div>
-    </article>
+
+      {/* Menú de celular */}
+      {open && (
+        <ul id="mobile-menu" className="flex flex-col text-center lg:hidden">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block px-3 py-2 w-full hover:bg-softBlue transition delay-150"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
   );
 };
 

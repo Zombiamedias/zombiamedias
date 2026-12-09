@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build (se genera con npm run build / npm run deploy)
+dist
